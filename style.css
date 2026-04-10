@@ -1,0 +1,213 @@
+:root {
+    /* Color Palette */
+    --bg-gradient: #F8FAFC;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    /* Glassmorphism background */
+    --card-border: #E2E8F0;
+    --text-main: #526f8b;
+    --text-muted: #94a3b8;
+
+    --color-teal: #0D9488;
+    --color-teal-light: #14B8A6;
+    --color-amber: #F59E0B;
+    --primary-color: var(--color-teal);
+
+    /* Headings */
+    --font-display: 'DM Serif Display', serif;
+    --color-slate: #1E293B;
+
+    /* BIO TEXT */
+    --color-slate-mid: #475569;
+
+    /* Indigo */
+    --primary-hover: #4f46e5;
+
+    /* hover buttons */
+    --color-amber-dark: #D97706;
+    --secondary-bg: #8f8c88;
+    --secondary-hover: rgba(255, 255, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    padding: 20px;
+}
+
+/* Container perspective for 3D effect on hover */
+.card-container {
+    perspective: 1200px;
+}
+
+.card {
+    background: var(--card-bg);
+    width: 360px;
+    border-radius: 24px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.4s ease;
+}
+
+/* Floating animation on hover */
+.card:hover {
+    transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+.card-header {
+    height: 140px;
+    background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=600') center/cover;
+    position: relative;
+}
+
+.card-header .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(15, 23, 42, 0.8) 100%);
+}
+
+.card-profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 6px solid #1e1e24;
+    /* matches near background */
+    margin: -65px auto 0;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-profile-img {
+    transform: scale(1.05);
+}
+
+.card-profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card-profile-img:hover img {
+    transform: scale(1.1);
+}
+
+.card-body {
+    padding: 24px 32px 36px;
+    text-align: center;
+}
+
+.name {
+    color: var(--color-slate);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.role {
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.bio {
+    color: var(--color-slate-mid);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    font-weight: 500;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--secondary-bg);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1.15rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--card-border);
+}
+
+.social-icon:hover {
+    background: var(--color-teal);
+    color: #ffffff;
+    transform: translateY(-5px);
+    border-color: var(--color-teal);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    text-decoration: none;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px 0;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn.primary {
+    background: var(--color-amber);
+    color: var(--color-slate);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn.primary:hover {
+    background: var(--color-amber-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--color-slate);
+    border: 1.5px solid var(--color-teal);
+    backdrop-filter: blur(5px);
+}
+
+.btn.secondary:hover {
+    background: var(--color-amber-dark);
+    transform: translateY(-2px);
+}
