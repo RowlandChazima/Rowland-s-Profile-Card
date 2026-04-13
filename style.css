@@ -5,27 +5,16 @@
     /* Glassmorphism background */
     --card-border: #E2E8F0;
     --text-main: #526f8b;
-    --text-muted: #94a3b8;
 
     --color-teal: #0D9488;
-    --color-teal-light: #14B8A6;
-    --color-amber: #F59E0B;
-    --primary-color: var(--color-teal);
+
 
     /* Headings */
-    --font-display: 'DM Serif Display', serif;
     --color-slate: #1E293B;
-
-    /* BIO TEXT */
-    --color-slate-mid: #475569;
-
-    /* Indigo */
-    --primary-hover: #4f46e5;
 
     /* hover buttons */
     --color-amber-dark: #D97706;
     --secondary-bg: #8f8c88;
-    --secondary-hover: rgba(255, 255, 255, 0.15);
 }
 
 * {
@@ -41,7 +30,7 @@ body {
     justify-content: center;
     align-items: center;
     background: var(--bg-gradient);
-    padding: 20px;
+    padding: 20px 24px;
 }
 
 /* Container perspective for 3D effect on hover */
@@ -52,6 +41,7 @@ body {
 .card {
     background: var(--card-bg);
     width: 360px;
+    height: auto;
     border-radius: 24px;
     border: 1px solid var(--card-border);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -70,7 +60,7 @@ body {
 
 .card-header {
     height: 140px;
-    background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=600') center/cover;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
     position: relative;
 }
 
@@ -111,30 +101,31 @@ body {
 }
 
 .card-body {
-    padding: 24px 32px 36px;
+    padding: 28px 22px;
     text-align: center;
 }
 
 .name {
     color: var(--color-slate);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: 32px;
+    font-weight: 700;
     margin-bottom: 6px;
     letter-spacing: -0.5px;
 }
 
 .role {
-    color: var(--primary-color);
-    font-size: 0.95rem;
-    font-weight: 700;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 600;
     margin-bottom: 20px;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
 }
 
 .bio {
-    color: var(--color-slate-mid);
-    font-size: 0.95rem;
+
+    color: #6b7280;
+    font-size: 13px;
     line-height: 1.6;
     margin-bottom: 28px;
     font-weight: 500;
@@ -154,9 +145,10 @@ body {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--secondary-bg);
+    background: #1E293B;
     color: var(--text-main);
     text-decoration: none;
+    opacity: 0.9;
     font-size: 1.15rem;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: 1px solid var(--card-border);
@@ -165,7 +157,8 @@ body {
 .social-icon:hover {
     background: var(--color-teal);
     color: #ffffff;
-    transform: translateY(-5px);
+    opacity: 1;
+    transform: scale(1.1);
     border-color: var(--color-teal);
     box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
 }
@@ -173,6 +166,10 @@ body {
 .actions {
     display: flex;
     gap: 16px;
+
+}
+
+.actions a {
     text-decoration: none;
 }
 
@@ -189,13 +186,15 @@ body {
 }
 
 .btn.primary {
-    background: var(--color-amber);
     color: var(--color-slate);
+    background: rgb(64, 201, 201);
+    font-weight: 600;
     box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    border-radius: 10px;
 }
 
 .btn.primary:hover {
-    background: var(--color-amber-dark);
+    background: #0f766e;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
 }
@@ -203,11 +202,45 @@ body {
 .btn.secondary {
     background: transparent;
     color: var(--color-slate);
-    border: 1.5px solid var(--color-teal);
+    border: 1.5px solid #cbd5f5;
+    border-radius: 10px;
     backdrop-filter: blur(5px);
 }
 
 .btn.secondary:hover {
     background: var(--color-amber-dark);
     transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 18px 18px 28px;
+        gap: 16px;
+    }
+
+    .social-btn {
+        padding: 10px 4px;
+        font-size: 9px;
+    }
+}
+
+@media (min-width: 600px) {
+    .card {
+        max-width: 400px;
+    }
+
+
+}
+
+@media (max-width: 480px) {
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card {
+        max-width: 360px;
+        width: 100%;
+        border-radius: 20px;
+    }
 }
